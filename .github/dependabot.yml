@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # Repository tooling (OpenSpec). Add the application stack's ecosystem with the stack ADR.
+  - package-ecosystem: npm
+    directory: /tools
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

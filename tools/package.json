@@ -1,0 +1,11 @@
+{
+  "name": "project-tooling",
+  "private": true,
+  "description": "Language-neutral repository tooling (specs and doc checks). The application stack lives elsewhere.",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "devDependencies": {
+    "@fission-ai/openspec": "2.2.0"
+  }
+}

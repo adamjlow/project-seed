@@ -1,0 +1,10 @@
+#!/bin/sh
+# Runs the pinned OpenSpec CLI (tools/package.json) with telemetry and update checks off.
+# Usage: scripts/openspec <command> [args]   e.g. scripts/openspec new change add-login
+set -eu
+bin="$(cd "$(dirname "$0")/.." && pwd)/tools/node_modules/.bin/openspec"
+if [ ! -x "$bin" ]; then
+  echo "OpenSpec is not installed. Run: npm ci --prefix tools" >&2
+  exit 2
+fi
+OPENSPEC_TELEMETRY=0 OPENSPEC_NO_UPDATE_CHECK=1 exec "$bin" "$@"

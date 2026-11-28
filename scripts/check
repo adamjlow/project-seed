@@ -1,0 +1,22 @@
+#!/bin/sh
+# The single quality gate: run it locally before pushing; CI runs exactly this.
+set -eu
+cd "$(dirname "$0")/.."
+
+if [ ! -x tools/node_modules/.bin/openspec ]; then
+  echo "Repository tooling is not installed. Run: npm ci --prefix tools" >&2
+  exit 2
+fi
+
+echo "== docs: required files and internal links"
+node tools/check-docs.mjs README.md AGENTS.md docs/PRODUCT.md docs/ARCHITECTURE.md docs/DESIGN.md \
+  docs/STANDARDS.md docs/adr/README.md docs openspec/specs
+
+echo "== specs: openspec validate"
+scripts/openspec validate --all --strict --no-interactive
+
+# == application stack ==
+# The stack ADR adds the stack's own gate here (format, lint, types, architecture rules, tests, build),
+# e.g. `./gradlew check` or `npm run verify`. Keep this file the one command for local and CI checks.
+
+echo "== all checks passed"

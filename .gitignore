@@ -1,0 +1,9 @@
+# Repository tooling
+tools/node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Stack-specific entries are added with the stack ADR.
